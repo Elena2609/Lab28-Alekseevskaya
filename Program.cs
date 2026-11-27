@@ -163,3 +163,33 @@ void PrintSearchResult(string title, int index)
         Console.WriteLine($"{title}: первый индекс {index}");
     }
 }
+
+//13. Самостоятельное задание
+void BubbleSortDescending(int[] numbers)
+{
+    for (int pass = 0; pass < numbers.Length - 1; pass++)
+    {
+        bool swapped = false;
+
+        for (int i = 0; i < numbers.Length - 1 - pass; i++)
+        {
+            if (numbers[i] < numbers[i + 1])
+            {
+                int temp = numbers[i];
+                numbers[i] = numbers[i + 1];
+                numbers[i + 1] = temp;
+                swapped = true;
+            }
+        }
+        if (!swapped)
+        {
+            break;
+        }
+    }
+} 
+
+int[] descendingSorted = CopyArray(numbers);
+BubbleSortDescending(descendingSorted);
+
+Console.WriteLine();
+Console.WriteLine($"Сортировка по убыванию: [{string.Join(" ", descendingSorted)}]");
