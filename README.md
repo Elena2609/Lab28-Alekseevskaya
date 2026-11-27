@@ -33,5 +33,5 @@
 
 
 ## Результат
-![Результат программы](result-Alekseevskaya.png)
+![Результат программы](img/result-Alekseevskaya.png)
 
