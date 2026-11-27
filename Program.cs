@@ -1,6 +1,39 @@
-﻿//2. Исходный массив и его копия
-int[] numbers = { 7, -2, 5, 7, 0, -2, 9 };
+﻿
+Console.WriteLine();
 
+int count = ReadIntInRange("Количество элементов (0–20): ", 0, 20);
+int[] numbers = new int[count];
+for (int i = 0; i < numbers.Length; i++)
+{
+    numbers[i] = ReadIntInRange($"Элемент {i}: ", -100, 100);
+}
+int target = ReadIntInRange("Какое число найти: ", -100, 100);
+
+int linearInSource = LinearSearch(numbers, target);
+
+int[] bubbleSorted = CopyArray(numbers);
+int[] selectionSorted = CopyArray(numbers);
+
+BubbleSort(bubbleSorted);
+SelectionSort(selectionSorted);
+
+int linearInSorted = LinearSearch(bubbleSorted, target);
+
+int binaryInSorted = BinarySearchFirst(bubbleSorted, target);
+
+Console.WriteLine(">>> Поиск и сортировка <<<");
+Console.WriteLine();
+Console.WriteLine($"Исходный массив: [{string.Join(" ", numbers)}]");
+Console.WriteLine($"Пузырьковая сортировка: [{string.Join(" ", bubbleSorted)}]");
+Console.WriteLine($"Сортировка выбором: [{string.Join(" ", selectionSorted)}]");
+Console.WriteLine($"Исходный массив после сортировок: [{string.Join(" ", numbers)}]");
+Console.WriteLine();
+
+PrintSearchResult("Линейный поиск в исходном массиве", linearInSource);
+PrintSearchResult("Линейный поиск в отсортированном массиве", linearInSorted);
+PrintSearchResult("Двоичный поиск в отсортированном массиве", binaryInSorted);
+
+//2. Исходный массив и его копия
 int[] CopyArray(int[] numbers)
 {
     int[] copy = new int[numbers.Length];
@@ -13,14 +46,6 @@ int[] CopyArray(int[] numbers)
     return copy;
 }
 
-Console.WriteLine($"Исходный массив: [{string.Join(" ", numbers)}]");
-
-//Найдите ошибку: копия изменила оригинал
-int[] source = { 3, 1, 2 };
-int[] copy = CopyArray(source);
-copy[0] = 100;
-
-Console.WriteLine($"Исходный массив: [{string.Join(" ", copy)}]");
 
 //3. Линейный поиск
 int LinearSearch(int[] numbers, int target)
@@ -35,29 +60,6 @@ int LinearSearch(int[] numbers, int target)
     return -1;
 }
 
-Console.WriteLine(LinearSearch(numbers, 7));
-Console.WriteLine(LinearSearch(numbers, -2));
-Console.WriteLine(LinearSearch(numbers, 9));
-Console.WriteLine(LinearSearch(numbers, 100));
-Console.WriteLine(LinearSearch(new int[0], 7));
-
-//Найдите ошибку: последний элемент не проверяется
-// int LinearSearch(int[] numbers, int target)
-// {
-//     for (int i = 0; i < numbers.Length ; i++)
-//     {
-//         if (numbers[i] == target)
-//         {
-//             return i;
-//         }
-//     }
-//     return -1;
-// }
-
-// int[] numtest1 = { 4, 8, 12 };
-// int[] numtest2 = { 12 };
-// Console.WriteLine(LinearSearch(numtest1, 12));
-// Console.WriteLine(LinearSearch(numtest2, 0));
 
 //4. Двоичный поиск
 int BinarySearchFirst(int[] numbers, int target)
@@ -85,14 +87,7 @@ int BinarySearchFirst(int[] numbers, int target)
         }
     }
     return result;
-} 
-
-int[] orderedExample = { -2, -2, 0, 5, 7, 7, 9 };
-Console.WriteLine(BinarySearchFirst(orderedExample, -2));
-Console.WriteLine(BinarySearchFirst(orderedExample, 7));
-Console.WriteLine(BinarySearchFirst(orderedExample, 9));
-Console.WriteLine(BinarySearchFirst(orderedExample, 6));
-Console.WriteLine(BinarySearchFirst(new int[0], 7));
+}
 
 //5. Пузырьковая сортировка
 void BubbleSort(int[] numbers)
@@ -116,17 +111,13 @@ void BubbleSort(int[] numbers)
             break;
         }
     }
-} 
+}
 
-int[] bubbleSorted = CopyArray(numbers);
-BubbleSort(bubbleSorted);
-Console.WriteLine($"Пузырьковая сортировка: [{string.Join(" ", bubbleSorted)}]");
-Console.WriteLine($"Исходный массив: [{string.Join(" ", numbers)}]");
 
 //6. Сортировка выбором
 void SelectionSort(int[] numbers)
 {
-    for(int i = 0; i < numbers.Length-2; i++)
+    for (int i = 0; i < numbers.Length - 2; i++)
     {
         int minIndex = i;
         for (int j = i + 1; j < numbers.Length; j++)
@@ -142,6 +133,33 @@ void SelectionSort(int[] numbers)
     }
 }
 
-int[] selectionSorted = CopyArray(numbers);
-SelectionSort(selectionSorted);
-Console.WriteLine($"Сортировка выбором: [{string.Join(" ", selectionSorted)}]");
+
+//8. Основная часть — «Поиск и сортировка результатов»
+int ReadIntInRange(string prompt, int min, int max)
+{
+    while (true)
+    {
+        Console.Write(prompt);
+        string? input = Console.ReadLine();
+
+        if (int.TryParse(input, out int value) && value >= min && value <= max)
+        {
+            return value;
+        }
+
+        Console.WriteLine($"Введите целое число от {min} до {max}");
+    }
+}
+
+
+void PrintSearchResult(string title, int index)
+{
+    if (index == -1)
+    {
+        Console.WriteLine($"{title}: значение не найдено");
+    }
+    else
+    {
+        Console.WriteLine($"{title}: первый индекс {index}");
+    }
+}
